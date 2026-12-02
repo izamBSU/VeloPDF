@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VeloPDF — Free Online PDF Editor, Merger & Compressor (No Upload Required)</title>
+  <meta name="description" id="metaDescription" content="Merge, compress, organize pages, watermark, and convert PDF to Word 100% free. Zero file uploads on 8 local browser tools—instant downloads, no watermarks, no sign-up wall.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%23ff4d4d'/><text x='50' y='70' font-size='62' font-family='Arial' font-weight='bold' fill='white' text-anchor='middle'>V</text></svg>">
+  <meta property="og:title" content="VeloPDF — Free, Private & Instant PDF Toolkit (Zero Uploads)">
+  <meta property="og:description" content="Edit, compress, organize, and convert PDFs to Word in seconds. Free forever with local browser privacy and zero watermarks.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+
+  <!-- Top Sticky Navbar -->
+  <header class="navbar">
+    <div class="nav-container">
+      <a href="#/" class="brand" id="brandHome">
+        <span class="brand-icon">V</span>
+        <span class="brand-text">Velo<span class="brand-accent">PDF</span></span>
+      </a>
+
+      <nav class="nav-links" id="navLinks">
+        <a href="#/visual-page-organizer" data-nav-tool="organize">Organize</a>
+        <a href="#/merge-pdf" data-nav-tool="merge">Merge</a>
+        <a href="#/compress-pdf" data-nav-tool="compress">Compress</a>
+        <div class="dropdown">
+          <button type="button" class="dropbtn">All Tools ▾</button>
+          <div class="dropdown-content">
+            <a href="#/visual-page-organizer" data-nav-tool="organize">🗂️ Visual Page Organizer</a>
+            <a href="#/split-pdf" data-nav-tool="split">✂️ Split PDF</a>
+            <a href="#/pdf-to-word" data-nav-tool="pdf2word">📝 PDF to Word</a>
+            <a href="#/images-to-pdf" data-nav-tool="img2pdf">🖼️ Images to PDF</a>
+            <a href="#/rotate-pdf" data-nav-tool="rotate">🔄 Rotate PDF</a>
+            <a href="#/watermark-pdf" data-nav-tool="watermark">💧 Watermark PDF</a>
+            <a href="#/add-page-numbers" data-nav-tool="pagenumbers">🔢 Page Numbers</a>
+            <a href="#/strip-metadata" data-nav-tool="metadata">🛡️ Strip Metadata</a>
+          </div>
+        </div>
+        <a href="#reviewsSection">Reviews</a>
+        <a href="#" id="navSecurityLink">Security & Privacy</a>
+      </nav>
+
+      <div class="nav-right">
+        <button type="button" class="theme-toggle" id="themeToggleBtn" title="Switch Light / Dark Theme" aria-label="Toggle theme">
+          <span id="themeIcon">☀️</span>
+          <span id="themeLabel">Light</span>
+        </button>
+
+        <div class="nav-actions" id="navActions">
+          <button type="button" class="btn-ghost" id="openLoginBtn">Log in</button>
+          <button type="button" class="btn-brand" id="openSignupBtn">Sign up free</button>
+        </div>
+
+        <div class="user-menu hidden" id="userMenu">
+          <span class="user-badge" id="userGreeting">👤 Member</span>
+          <button type="button" class="btn-ghost small" id="logoutBtn">Log out</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero" id="heroSection">
+    <div class="hero-inner">
+      <div class="pill-tag" id="heroPill">🛡️ Zero-Upload Local Engine • No Login Required • Free Forever</div>
+      <h1 id="heroHeading">Document power at <span class="gradient-text">light speed.</span></h1>
+      <p id="heroSubtext">Organize, merge, split, compress, watermark, and convert PDFs effortlessly. Built with in-browser processing so sensitive documents stay under your control.</p>
+
+      <!-- Instant Search Bar (shown on home view) -->
+      <div id="homeFilterControls">
+        <div class="search-wrap">
+          <span class="search-icon">🔍</span>
+          <input type="text" id="toolSearchInput" placeholder="Search tools (e.g., organize, merge, word, compress, watermark)...">
+        </div>
+
+        <div class="filter-tabs" id="filterTabs">
+          <button type="button" class="tab active" data-filter="all">All 10 Tools</button>
+          <button type="button" class="tab" data-filter="organize">Organize</button>
+          <button type="button" class="tab" data-filter="optimize">Optimize</button>
+          <button type="button" class="tab" data-filter="convert">Convert</button>
+          <button type="button" class="tab" data-filter="security">Security & Brand</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Content -->
+  <main class="main-wrap">
+    <!-- Tool Grid -->
+    <section class="tool-grid" id="toolGrid">
+      <div class="card featured-card" data-tool="organize" data-category="organize" data-keywords="organize reorder rearrange delete thumbnails pages visual">
+        <div class="card-top">
+          <div class="icon-box indigo">🗂️</div>
+          <span class="badge local">✨ Visual • On-Device</span>
+        </div>
+        <h3>Visual Page Organizer</h3>
+        <p>Preview page thumbnails, drag and drop to reorder, rotate, or delete individual pages.</p>
+      </div>
+
+      <div class="card" data-tool="merge" data-category="organize" data-keywords="merge combine join pdfs">
+        <div class="card-top">
+          <div class="icon-box red">➕</div>
+          <span class="badge local">🔒 On-Device</span>
+        </div>
+        <h3>Merge PDF</h3>
+        <p>Combine multiple PDF files into one clean, ordered document in milliseconds.</p>
+      </div>
+
+      <div class="card" data-tool="split" data-category="organize" data-keywords="split extract pages cut">
+        <div class="card-top">
+          <div class="icon-box orange">✂️</div>
+          <span class="badge local">🔒 On-Device</span>
+        </div>
+        <h3>Split PDF</h3>
+        <p>Extract an exact page range into a standalone PDF without losing quality.</p>
+      </div>
+
+      <div class="card" data-tool="rotate" data-category="organize" data-keywords="rotate turn orientation 90">
+        <div class="card-top">
+          <div class="icon-box purple">🔄</div>
+          <span class="badge local">🔒 On-Device</span>
+        </div>
+        <h3>Rotate PDF</h3>
+        <p>Fix upside-down or sideways pages across your entire PDF in one click.</p>
+      </div>
+
+      <div class="card" data-tool="compress" data-category="optimize" data-keywords="compress shrink reduce file size mb meter">
+        <div class="card-top">
+          <div class="icon-box green">🗜️</div>
+          <span class="badge server">⚡ Pro Engine</span>
+        </div>
+        <h3>Compress PDF</h3>
+        <p>Shrink heavy PDF file sizes with a live before/after compression savings meter.</p>
+      </div>
+
+      <div class="card" data-tool="pdf2word" data-category="convert" data-keywords="pdf to word docx editable convert">
+        <div class="card-top">
+          <div class="icon-box blue">📝</div>
+          <span class="badge server">⚡ Pro Engine</span>
+        </div>
+        <h3>PDF to Word</h3>
+        <p>Transform static PDF files into editable Microsoft Word (.docx) documents.</p>
+      </div>
+
+      <div class="card" data-tool="img2pdf" data-category="convert" data-keywords="jpg png images photos to pdf">
+        <div class="card-top">
+          <div class="icon-box amber">🖼️</div>
+          <span class="badge local">🔒 On-Device</span>
+        </div>
+        <h3>Images to PDF</h3>
+        <p>Turn JPG and PNG photos or scans into a unified multi-page PDF.</p>
+      </div>
+
+      <div class="card" data-tool="watermark" data-category="security" data-keywords="watermark stamp confidential draft text">
+        <div class="card-top">
+          <div class="icon-box pink">💧</div>
+          <span class="badge local">🔒 On-Device</span>
+        </div>
+        <h3>Watermark PDF</h3>
+        <p>Stamp custom diagonal text like CONFIDENTIAL or DRAFT across every page.</p>
+      </div>
+
+      <div class="card" data-tool="pagenumbers" data-category="organize" data-keywords="page numbers footer index count">
+        <div class="card-top">
+          <div class="icon-box cyan">🔢</div>
+          <span class="badge local">🔒 On-Device</span>
+        </div>
+        <h3>Add Page Numbers</h3>
+        <p>Automatically insert clean "Page X of Y" numbering onto every PDF page.</p>
+      </div>
+
+      <div class="card" data-tool="metadata" data-category="security" data-keywords="security privacy strip metadata clean author inspect">
+        <div class="card-top">
+          <div class="icon-box emerald">🛡️</div>
+          <span class="badge local">🔒 On-Device</span>
+        </div>
+        <h3>Strip Metadata</h3>
+        <p>Inspect hidden author/creator tags and scrub tracking metadata before sharing.</p>
+      </div>
+    </section>
+
+    <!-- Active Workspace + Dedicated Tool SEO Landing Content -->
+    <section class="workspace hidden" id="workspace">
+      <div class="workspace-header">
+        <div>
+          <span class="workspace-kicker" id="toolModeBadge">Active Tool</span>
+          <h2 id="toolTitle">Tool Name</h2>
+        </div>
+        <div class="workspace-controls">
+          <button type="button" class="btn-ghost small" id="backToAllToolsBtn">← All Tools</button>
+          <button type="button" class="btn-ghost small" id="openPrivacyFromWork">🛡️ Privacy Info</button>
+          <button type="button" class="btn-ghost small" id="closeWorkspaceBtn">✕ Close</button>
+        </div>
+      </div>
+
+      <div class="dropzone" id="dropzone">
+        <div class="drop-icon">☁️</div>
+        <h3>Drop your files here to begin</h3>
+        <p id="dropHint">or click below to browse from your device</p>
+        <input type="file" id="fileInput" multiple hidden>
+        <button type="button" class="btn-brand large" id="selectFilesBtn">Select Files</button>
+      </div>
+
+      <div id="fileList" class="file-list"></div>
+
+      <!-- Visual Page Organizer Board (shown only for organize tool) -->
+      <div id="organizerBoard" class="organizer-board hidden">
+        <div class="organizer-toolbar">
+          <span id="organizerCount">0 pages loaded — drag cards to reorder</span>
+          <button type="button" class="btn-ghost small" id="resetOrderBtn">↺ Reset Order</button>
+        </div>
+        <div id="pageThumbGrid" class="page-thumb-grid"></div>
+      </div>
+
+      <div id="options" class="options-panel"></div>
+
+      <button type="button" class="btn-brand process-btn" id="runBtn">Process File →</button>
+      <div id="status" class="status"></div>
+      <div id="downloadArea" class="download-area"></div>
+
+      <!-- Dedicated SEO Landing Content (How-To Steps + Tool FAQ) -->
+      <article class="tool-seo-article" id="toolSeoArticle"></article>
+    </section>
+
+    <!-- Recent Session History -->
+    <section class="history-box hidden" id="historySection">
+      <div class="history-head">
+        <h3>⚡ Recent Session Downloads</h3>
+        <button type="button" class="btn-ghost small" id="clearHistoryBtn">Purge History</button>
+      </div>
+      <div id="historyList" class="history-list"></div>
+    </section>
+
+    <!-- Public Community Reviews & Comment Section -->
+    <section class="reviews-section" id="reviewsSection">
+      <div class="reviews-header">
+        <div>
+          <span class="pill-tag">💬 Community Feedback</span>
+          <h2>What users say about VeloPDF</h2>
+          <p>Leave a public review or feature request below.</p>
+        </div>
+        <div class="rating-summary">
+          <strong id="avgRatingDisplay">5.0 ★</strong>
+          <span id="reviewCountDisplay">Based on 2 reviews</span>
+        </div>
+      </div>
+
+      <div class="reviews-layout">
+        <!-- Submit Review Form -->
+        <form class="review-form" id="reviewForm">
+          <h3>Write a Review</h3>
+          <div class="form-group">
+            <label for="reviewerName">Your Name</label>
+            <input type="text" id="reviewerName" placeholder="e.g., Abdul." maxlength="40" required>
+          </div>
+          <div class="form-group">
+            <label for="reviewRating">Rating</label>
+            <select id="reviewRating">
+              <option value="5">★★★★★ (5/5 — Excellent)</option>
+              <option value="4">★★★★☆ (4/5 — Great)</option>
+              <option value="3">★★★☆☆ (3/5 — Good)</option>
+              <option value="2">★★☆☆☆ (2/5 — Fair)</option>
+              <option value="1">★☆☆☆☆ (1/5 — Needs work)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="reviewComment">Public Comment</label>
+            <textarea id="reviewComment" rows="3" placeholder="Share how VeloPDF helped you or suggest a feature..." maxlength="320" required></textarea>
+          </div>
+          <button type="submit" class="btn-brand full-width">Post Public Review</button>
+        </form>
+
+        <!-- Public Reviews Feed -->
+        <div class="reviews-feed" id="reviewsFeed"></div>
+      </div>
+    </section>
+
+    <!-- Interactive Security & Privacy Showcase Section -->
+    <section class="privacy-banner" id="securitySection">
+      <div class="privacy-banner-text">
+        <span class="pill-tag">🔐 Built-In Privacy Architecture</span>
+        <h2>Your sensitive documents deserve zero-trust handling.</h2>
+        <p>8 of VeloPDF's 10 tools execute 100% inside your browser's sandboxed memory—your PDFs never touch an external server. Server-assisted tools automatically wipe temporary files immediately after download.</p>
+        <div class="privacy-actions">
+          <button type="button" class="btn-brand" id="openPrivacyModalBtn">Open Security & Privacy Vault</button>
+          <button type="button" class="btn-ghost" id="quickPurgeBtn">🧹 Wipe Session Data Now</button>
+        </div>
+      </div>
+      <div class="privacy-stats">
+        <div class="stat-card">
+          <strong>0 Bytes</strong>
+          <span>Uploaded for Organize, Merge, Split, Rotate, Watermark & Metadata tools</span>
+        </div>
+        <div class="stat-card">
+          <strong>Auto-Purge</strong>
+          <span>Immediate temp-file deletion on Pro Engine conversions</span>
+        </div>
+        <div class="stat-card">
+          <strong>Direct Support</strong>
+          <span>Questions or feedback? Reach us at support.velopdf@gmail.com</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Professional Multi-Column Footer -->
+  <footer class="site-footer">
+    <div class="footer-grid">
+      <div>
+        <div class="brand footer-brand">
+          <span class="brand-icon">V</span>
+          <span class="brand-text">Velo<span class="brand-accent">PDF</span></span>
+        </div>
+        <p class="footer-desc">Next-generation document toolkit engineered for speed, dark-mode comfort, and verifiable local privacy.</p>
+        <p class="footer-contact">
+          📩 Support & Inquiries: <a href="mailto:support.velopdf@gmail.com">support.velopdf@gmail.com</a>
+        </p>
+      </div>
+      <div>
+        <h4>Popular PDF Tools</h4>
+        <ul>
+          <li><a href="#/visual-page-organizer" data-nav-tool="organize">Visual Page Organizer</a></li>
+          <li><a href="#/merge-pdf" data-nav-tool="merge">Merge PDF Online</a></li>
+          <li><a href="#/compress-pdf" data-nav-tool="compress">Compress PDF File Size</a></li>
+          <li><a href="#/pdf-to-word" data-nav-tool="pdf2word">Convert PDF to Word</a></li>
+          <li><a href="#/split-pdf" data-nav-tool="split">Split PDF Pages</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Legal, Privacy & Account</h4>
+        <ul>
+          <li><a href="#" id="footerPrivacyVaultLink">Security & Privacy Vault</a></li>
+          <li><a href="#" id="footerPrivacyPolicyLink">Privacy Policy</a></li>
+          <li><a href="#" id="footerTermsLink">Terms of Service</a></li>
+          <li><a href="mailto:support.velopdf@gmail.com">Contact Support</a></li>
+          <li><a href="#" id="footerLoginLink">Member Log In</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 VeloPDF. All rights reserved.</span>
+      <span>Need help? <a href="mailto:support.velopdf@gmail.com">support.velopdf@gmail.com</a></span>
+    </div>
+  </footer>
+
+  <!-- Security & Privacy Vault Modal -->
+  <div class="modal-backdrop hidden" id="privacyModal">
+    <div class="modal-card modal-wide">
+      <button type="button" class="modal-close" id="closePrivacyModalBtn">✕</button>
+      <div class="modal-header left">
+        <span class="pill-tag">🛡️ VeloPDF Security & Privacy Center</span>
+        <h3>How VeloPDF Protects Your Documents</h3>
+        <p>Full transparency into where your files are processed and instant controls over your browser data.</p>
+      </div>
+
+      <div class="privacy-grid">
+        <div class="p-box">
+          <h4>1. Local Browser Sandbox (8 Tools)</h4>
+          <p><strong>Visual Organizer, Merge, Split, Rotate, Images-to-PDF, Watermark, Page Numbers, and Strip Metadata</strong> run purely in JavaScript inside your browser tab. Files never leave your computer or phone.</p>
+        </div>
+        <div class="p-box">
+          <h4>2. Ephemeral Pro Engine (2 Tools)</h4>
+          <p><strong>Compress PDF</strong> and <strong>PDF to Word</strong> process files in an isolated temporary job directory that is automatically deleted immediately after your download is served.</p>
+        </div>
+        <div class="p-box">
+          <h4>3. Live Browser Storage Audit</h4>
+          <p id="storageAuditText">Checking local session status...</p>
+          <div class="toggle-row">
+            <label class="switch-label">
+              <input type="checkbox" id="strictPrivacyToggle">
+              <span>Strict Mode (Disable saving session history & account cache)</span>
+            </label>
+          </div>
+        </div>
+        <div class="p-box danger-zone">
+          <h4>4. One-Click Panic Wipe</h4>
+          <p>Revoke all active file download links, clear session history, and erase stored local preferences instantly.</p>
+          <button type="button" class="btn-brand small" id="modalPurgeBtn">🧹 Erase All Local Data Now</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Privacy Policy Modal -->
+  <div class="modal-backdrop hidden" id="policyModal">
+    <div class="modal-card modal-wide legal-modal">
+      <button type="button" class="modal-close" id="closePolicyModalBtn">✕</button>
+      <div class="modal-header left">
+        <span class="pill-tag">📜 Legal & Compliance</span>
+        <h3>VeloPDF Privacy Policy</h3>
+        <p>Effective Date: December 2026 • Contact: support.velopdf@gmail.com</p>
+      </div>
+      <div class="legal-body">
+        <h4>1. Zero-Upload Browser Tools</h4>
+        <p>VeloPDF's client-side tools (Visual Page Organizer, Merge PDF, Split PDF, Rotate PDF, Images to PDF, Watermark PDF, Add Page Numbers, and Strip Metadata) execute locally inside your web browser. Your PDF files and images are never uploaded to or stored on VeloPDF servers.</p>
+
+        <h4>2. Server-Assisted Conversions (Compress PDF & PDF to Word)</h4>
+        <p>When you use Compress PDF or PDF to Word, your file is transmitted securely to our conversion engine solely to perform the requested transformation. Files are stored in an isolated temporary folder and automatically deleted immediately upon completion of your download.</p>
+
+        <h4>3. Optional Account & Authentication Data</h4>
+        <p>Using VeloPDF tools does not require an account. If you voluntarily create an account, we store your email address, display name, and encrypted authentication credentials via Supabase Auth solely to manage your sign-in session. We never sell or rent user email addresses to third parties.</p>
+
+        <h4>4. Local Browser Storage</h4>
+        <p>We use browser <code>localStorage</code> only to remember your Dark/Light theme preference, public reviews posted on your device, and session download history—all of which you can erase anytime via the Security & Privacy Vault.</p>
+
+        <h4>5. Account Deletion & Privacy Requests</h4>
+        <p>To request deletion of your account or ask privacy questions, email <a href="mailto:support.velopdf@gmail.com">support.velopdf@gmail.com</a>.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Terms of Service Modal -->
+  <div class="modal-backdrop hidden" id="termsModal">
+    <div class="modal-card modal-wide legal-modal">
+      <button type="button" class="modal-close" id="closeTermsModalBtn">✕</button>
+      <div class="modal-header left">
+        <span class="pill-tag">⚖️ Legal & Compliance</span>
+        <h3>VeloPDF Terms of Service</h3>
+        <p>Effective Date: December 2026 • Contact: support.velopdf@gmail.com</p>
+      </div>
+      <div class="legal-body">
+        <h4>1. Acceptance of Terms</h4>
+        <p>By accessing or using VeloPDF, you agree to these Terms of Service. If you do not agree, please discontinue use of the website.</p>
+
+        <h4>2. Permitted Use & Document Ownership</h4>
+        <p>You retain 100% ownership and copyright of all documents you process with VeloPDF. You agree not to use VeloPDF to process illegal content, distribute malware, or attempt to overload or disrupt our servers.</p>
+
+        <h4>3. Service Availability & Backups</h4>
+        <p>VeloPDF is provided on an "as-is" and "as-available" basis. Always keep a backup copy of important original documents before compressing, splitting, or modifying files.</p>
+
+        <h4>4. Limitation of Liability</h4>
+        <p>To the maximum extent permitted by applicable law, VeloPDF and its operators shall not be liable for any indirect, incidental, or consequential damages resulting from the use or inability to use the service.</p>
+
+        <h4>5. Contact</h4>
+        <p>For support, bug reports, or legal notices, contact <a href="mailto:support.velopdf@gmail.com">support.velopdf@gmail.com</a>.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Login / Sign Up Modal -->
+  <div class="modal-backdrop hidden" id="authModal">
+    <div class="modal-card">
+      <button type="button" class="modal-close" id="closeModalBtn">✕</button>
+      <div class="modal-header">
+        <span class="brand-icon">V</span>
+        <h3 id="authTitle">Welcome back to VeloPDF</h3>
+        <p id="authSubtitle">Log in to sync your account across devices.</p>
+      </div>
+
+      <form id="authForm">
+        <div class="form-group hidden" id="nameFieldGroup">
+          <label for="authName">Full Name</label>
+          <input type="text" id="authName" placeholder="Alex Rivera">
+        </div>
+        <div class="form-group">
+          <label for="authEmail">Email Address</label>
+          <input type="email" id="authEmail" placeholder="you@example.com" required>
+        </div>
+        <div class="form-group">
+          <label for="authPassword">Password (min 6 characters)</label>
+          <input type="password" id="authPassword" placeholder="••••••••" required minlength="6">
+        </div>
+        <button type="submit" class="btn-brand full-width" id="authSubmitBtn">Log In</button>
+      </form>
+
+      <p class="legal-consent">
+        By continuing, you agree to VeloPDF's
+        <a href="#" id="authTermsLink">Terms of Service</a> and
+        <a href="#" id="authPolicyLink">Privacy Policy</a>.
+      </p>
+
+      <p class="auth-switch">
+        <span id="authSwitchText">Don't have an account?</span>
+        <a href="#" id="toggleAuthModeBtn">Sign up free</a>
+      </p>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
