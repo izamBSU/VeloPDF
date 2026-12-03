@@ -45,7 +45,6 @@ const acceptMap = {
   pdf2word: ['application/pdf'],
   img2pdf: ['image/jpeg', 'image/png'],
   watermark: ['application/pdf'],
-  pagenumbers: ['application/pdf'],
   metadata: ['application/pdf'],
 };
 
@@ -187,23 +186,7 @@ const TOOL_SEO_DATA = {
       { q: 'Can I customize the transparency?', a: 'Yes—choose 25%, 45%, or 70% opacity so underlying text stays readable.' }
     ]
   },
-  pagenumbers: {
-    slug: 'add-page-numbers',
-    title: 'Add Page Numbers',
-    metaTitle: 'Add Page Numbers to PDF Online Free — Auto Footer Indexing | VeloPDF',
-    metaDesc: 'Automatically insert clean "Page X of Y" numbering onto every page of your PDF online free. Zero uploads required.',
-    heroHeadline: 'Insert Clean <span class="gradient-text">PDF Page Numbers.</span>',
-    heroSub: 'Add crisp "Page X of Y" indexing to the bottom right of every page in multi-page reports and legal filings.',
-    steps: [
-      'Select the PDF document that needs page numbering.',
-      'Click Process File to stamp consecutive "Page X of Y" labels.',
-      'Download your indexed PDF ready for printing or sharing.'
-    ],
-    faqs: [
-      { q: 'Where are page numbers placed?', a: 'Numbers are placed cleanly in the bottom-right footer margin of each page.' },
-      { q: 'Does it work on large 100+ page PDFs?', a: 'Yes, local browser processing numbers hundreds of pages in under a second.' }
-    ]
-  },
+
   metadata: {
     slug: 'strip-metadata',
     title: 'Strip Metadata',
@@ -487,7 +470,7 @@ function isFileAllowed(file, allowed) {
 
 async function addFiles(newFiles) {
   const allowed = acceptMap[currentTool] || [];
-  const singleFileTools = ['organize', 'split', 'word2pdf', 'compress', 'pdf2word', 'watermark', 'pagenumbers', 'metadata'];
+  const singleFileTools = ['organize', 'split', 'word2pdf', 'compress', 'pdf2word', 'watermark', 'metadata'];
 
   if (singleFileTools.includes(currentTool)) {
     files = [];
@@ -679,7 +662,6 @@ runBtn.addEventListener('click', async () => {
     else if (currentTool === 'split') await doSplit();
     else if (currentTool === 'img2pdf') await doImg2Pdf();
     else if (currentTool === 'watermark') await doWatermark();
-    else if (currentTool === 'pagenumbers') await doPageNumbers();
     else if (currentTool === 'metadata') await doMetadata();
     else if (currentTool === 'compress') await doServerTool('compress');
     else if (currentTool === 'pdf2word') await doServerTool('pdf2word');
@@ -800,27 +782,6 @@ async function doWatermark() {
   downloadBlob(new Blob([bytes], { type: 'application/pdf' }), 'velopdf-watermarked.pdf');
 }
 
-async function doPageNumbers() {
-  const pdf = await PDFLib.PDFDocument.load(await files[0].arrayBuffer());
-  const font = await pdf.embedFont(PDFLib.StandardFonts.Helvetica);
-  const pages = pdf.getPages();
-  const total = pages.length;
-
-  pages.forEach((page, i) => {
-    const { width } = page.getSize();
-    const label = `Page ${i + 1} of ${total}`;
-    page.drawText(label, {
-      x: width - 110,
-      y: 24,
-      size: 10,
-      font,
-      color: PDFLib.rgb(0.35, 0.35, 0.4),
-    });
-  });
-
-  const bytes = await pdf.save();
-  downloadBlob(new Blob([bytes], { type: 'application/pdf' }), 'velopdf-numbered.pdf');
-}
 
 async function doMetadata() {
   const action = document.getElementById('metaAction').value;
