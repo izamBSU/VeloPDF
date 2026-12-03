@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>VeloPDF — Free Online PDF Editor, Merger & Compressor (No Upload Required)</title>
-  <meta name="description" id="metaDescription" content="Merge, compress, organize pages, watermark, and convert PDF to Word 100% free. Zero file uploads on 8 local browser tools—instant downloads, no watermarks, no sign-up wall.">
+  <title>VeloPDF — Free Online PDF Converter, Merger & Compressor (No Upload Required)</title>
+  <meta name="description" id="metaDescription" content="Convert Word to PDF, PDF to Word, merge, compress, organize pages, and watermark PDFs 100% free. Zero file uploads on local browser tools—instant downloads, no watermarks.">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%23ff4d4d'/><text x='50' y='70' font-size='62' font-family='Arial' font-weight='bold' fill='white' text-anchor='middle'>V</text></svg>">
-  <meta property="og:title" content="VeloPDF — Free, Private & Instant PDF Toolkit (Zero Uploads)">
-  <meta property="og:description" content="Edit, compress, organize, and convert PDFs to Word in seconds. Free forever with local browser privacy and zero watermarks.">
+  <meta property="og:title" content="VeloPDF — Free, Private & Instant PDF Toolkit">
+  <meta property="og:description" content="Convert Word to PDF, PDF to Word, compress, organize, and merge PDFs in seconds. Free forever with local browser privacy and zero watermarks.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -27,17 +27,17 @@
       </a>
 
       <nav class="nav-links" id="navLinks">
-        <a href="#/visual-page-organizer" data-nav-tool="organize">Organize</a>
+        <a href="#/word-to-pdf" data-nav-tool="word2pdf">Word to PDF</a>
         <a href="#/merge-pdf" data-nav-tool="merge">Merge</a>
         <a href="#/compress-pdf" data-nav-tool="compress">Compress</a>
         <div class="dropdown">
           <button type="button" class="dropbtn">All Tools ▾</button>
           <div class="dropdown-content">
             <a href="#/visual-page-organizer" data-nav-tool="organize">🗂️ Visual Page Organizer</a>
-            <a href="#/split-pdf" data-nav-tool="split">✂️ Split PDF</a>
+            <a href="#/word-to-pdf" data-nav-tool="word2pdf">📄 Word to PDF</a>
             <a href="#/pdf-to-word" data-nav-tool="pdf2word">📝 PDF to Word</a>
+            <a href="#/split-pdf" data-nav-tool="split">✂️ Split PDF</a>
             <a href="#/images-to-pdf" data-nav-tool="img2pdf">🖼️ Images to PDF</a>
-            <a href="#/rotate-pdf" data-nav-tool="rotate">🔄 Rotate PDF</a>
             <a href="#/watermark-pdf" data-nav-tool="watermark">💧 Watermark PDF</a>
             <a href="#/add-page-numbers" data-nav-tool="pagenumbers">🔢 Page Numbers</a>
             <a href="#/strip-metadata" data-nav-tool="metadata">🛡️ Strip Metadata</a>
@@ -71,20 +71,20 @@
     <div class="hero-inner">
       <div class="pill-tag" id="heroPill">🛡️ Zero-Upload Local Engine • No Login Required • Free Forever</div>
       <h1 id="heroHeading">Document power at <span class="gradient-text">light speed.</span></h1>
-      <p id="heroSubtext">Organize, merge, split, compress, watermark, and convert PDFs effortlessly. Built with in-browser processing so sensitive documents stay under your control.</p>
+      <p id="heroSubtext">Convert Word to PDF, organize, merge, split, compress, and watermark PDFs effortlessly. Built with in-browser processing so sensitive documents stay under your control.</p>
 
       <!-- Instant Search Bar (shown on home view) -->
       <div id="homeFilterControls">
         <div class="search-wrap">
           <span class="search-icon">🔍</span>
-          <input type="text" id="toolSearchInput" placeholder="Search tools (e.g., organize, merge, word, compress, watermark)...">
+          <input type="text" id="toolSearchInput" placeholder="Search tools (e.g., word to pdf, merge, compress, organize, watermark)...">
         </div>
 
         <div class="filter-tabs" id="filterTabs">
           <button type="button" class="tab active" data-filter="all">All 10 Tools</button>
+          <button type="button" class="tab" data-filter="convert">Convert</button>
           <button type="button" class="tab" data-filter="organize">Organize</button>
           <button type="button" class="tab" data-filter="optimize">Optimize</button>
-          <button type="button" class="tab" data-filter="convert">Convert</button>
           <button type="button" class="tab" data-filter="security">Security & Brand</button>
         </div>
       </div>
@@ -95,7 +95,7 @@
   <main class="main-wrap">
     <!-- Tool Grid -->
     <section class="tool-grid" id="toolGrid">
-      <div class="card featured-card" data-tool="organize" data-category="organize" data-keywords="organize reorder rearrange delete thumbnails pages visual">
+      <div class="card featured-card" data-tool="organize" data-category="organize" data-keywords="organize reorder rearrange rotate delete thumbnails pages visual">
         <div class="card-top">
           <div class="icon-box indigo">🗂️</div>
           <span class="badge local">✨ Visual • On-Device</span>
@@ -113,22 +113,22 @@
         <p>Combine multiple PDF files into one clean, ordered document in milliseconds.</p>
       </div>
 
-      <div class="card" data-tool="split" data-category="organize" data-keywords="split extract pages cut">
+      <div class="card featured-card" data-tool="word2pdf" data-category="convert" data-keywords="word to pdf doc docx convert document">
         <div class="card-top">
-          <div class="icon-box orange">✂️</div>
-          <span class="badge local">🔒 On-Device</span>
+          <div class="icon-box blue">📄</div>
+          <span class="badge server">⚡ Pro Engine</span>
         </div>
-        <h3>Split PDF</h3>
-        <p>Extract an exact page range into a standalone PDF without losing quality.</p>
+        <h3>Word to PDF</h3>
+        <p>Convert Microsoft Word (.doc & .docx) files into crisp, universal PDF documents.</p>
       </div>
 
-      <div class="card" data-tool="rotate" data-category="organize" data-keywords="rotate turn orientation 90">
+      <div class="card" data-tool="pdf2word" data-category="convert" data-keywords="pdf to word docx editable convert">
         <div class="card-top">
-          <div class="icon-box purple">🔄</div>
-          <span class="badge local">🔒 On-Device</span>
+          <div class="icon-box purple">📝</div>
+          <span class="badge server">⚡ Pro Engine</span>
         </div>
-        <h3>Rotate PDF</h3>
-        <p>Fix upside-down or sideways pages across your entire PDF in one click.</p>
+        <h3>PDF to Word</h3>
+        <p>Transform static PDF files into editable Microsoft Word (.docx) documents.</p>
       </div>
 
       <div class="card" data-tool="compress" data-category="optimize" data-keywords="compress shrink reduce file size mb meter">
@@ -140,13 +140,13 @@
         <p>Shrink heavy PDF file sizes with a live before/after compression savings meter.</p>
       </div>
 
-      <div class="card" data-tool="pdf2word" data-category="convert" data-keywords="pdf to word docx editable convert">
+      <div class="card" data-tool="split" data-category="organize" data-keywords="split extract pages cut">
         <div class="card-top">
-          <div class="icon-box blue">📝</div>
-          <span class="badge server">⚡ Pro Engine</span>
+          <div class="icon-box orange">✂️</div>
+          <span class="badge local">🔒 On-Device</span>
         </div>
-        <h3>PDF to Word</h3>
-        <p>Transform static PDF files into editable Microsoft Word (.docx) documents.</p>
+        <h3>Split PDF</h3>
+        <p>Extract an exact page range into a standalone PDF without losing quality.</p>
       </div>
 
       <div class="card" data-tool="img2pdf" data-category="convert" data-keywords="jpg png images photos to pdf">
@@ -287,7 +287,7 @@
       <div class="privacy-banner-text">
         <span class="pill-tag">🔐 Built-In Privacy Architecture</span>
         <h2>Your sensitive documents deserve zero-trust handling.</h2>
-        <p>8 of VeloPDF's 10 tools execute 100% inside your browser's sandboxed memory—your PDFs never touch an external server. Server-assisted tools automatically wipe temporary files immediately after download.</p>
+        <p>7 of VeloPDF's 10 tools execute 100% inside your browser's sandboxed memory—your PDFs never touch an external server. Server-assisted tools automatically wipe temporary files immediately after download.</p>
         <div class="privacy-actions">
           <button type="button" class="btn-brand" id="openPrivacyModalBtn">Open Security & Privacy Vault</button>
           <button type="button" class="btn-ghost" id="quickPurgeBtn">🧹 Wipe Session Data Now</button>
@@ -296,7 +296,7 @@
       <div class="privacy-stats">
         <div class="stat-card">
           <strong>0 Bytes</strong>
-          <span>Uploaded for Organize, Merge, Split, Rotate, Watermark & Metadata tools</span>
+          <span>Uploaded for Organize, Merge, Split, Images-to-PDF, Watermark & Metadata tools</span>
         </div>
         <div class="stat-card">
           <strong>Auto-Purge</strong>
@@ -326,11 +326,11 @@
       <div>
         <h4>Popular PDF Tools</h4>
         <ul>
-          <li><a href="#/visual-page-organizer" data-nav-tool="organize">Visual Page Organizer</a></li>
+          <li><a href="#/word-to-pdf" data-nav-tool="word2pdf">Convert Word to PDF</a></li>
+          <li><a href="#/pdf-to-word" data-nav-tool="pdf2word">Convert PDF to Word</a></li>
           <li><a href="#/merge-pdf" data-nav-tool="merge">Merge PDF Online</a></li>
           <li><a href="#/compress-pdf" data-nav-tool="compress">Compress PDF File Size</a></li>
-          <li><a href="#/pdf-to-word" data-nav-tool="pdf2word">Convert PDF to Word</a></li>
-          <li><a href="#/split-pdf" data-nav-tool="split">Split PDF Pages</a></li>
+          <li><a href="#/visual-page-organizer" data-nav-tool="organize">Visual Page Organizer</a></li>
         </ul>
       </div>
       <div>
@@ -362,12 +362,12 @@
 
       <div class="privacy-grid">
         <div class="p-box">
-          <h4>1. Local Browser Sandbox (8 Tools)</h4>
-          <p><strong>Visual Organizer, Merge, Split, Rotate, Images-to-PDF, Watermark, Page Numbers, and Strip Metadata</strong> run purely in JavaScript inside your browser tab. Files never leave your computer or phone.</p>
+          <h4>1. Local Browser Sandbox (7 Tools)</h4>
+          <p><strong>Visual Organizer, Merge, Split, Images-to-PDF, Watermark, Page Numbers, and Strip Metadata</strong> run purely in JavaScript inside your browser tab. Files never leave your computer or phone.</p>
         </div>
         <div class="p-box">
-          <h4>2. Ephemeral Pro Engine (2 Tools)</h4>
-          <p><strong>Compress PDF</strong> and <strong>PDF to Word</strong> process files in an isolated temporary job directory that is automatically deleted immediately after your download is served.</p>
+          <h4>2. Ephemeral Pro Engine (3 Tools)</h4>
+          <p><strong>Word to PDF, PDF to Word, and Compress PDF</strong> process files in an isolated temporary job directory that is automatically deleted immediately after your download is served.</p>
         </div>
         <div class="p-box">
           <h4>3. Live Browser Storage Audit</h4>
@@ -399,10 +399,10 @@
       </div>
       <div class="legal-body">
         <h4>1. Zero-Upload Browser Tools</h4>
-        <p>VeloPDF's client-side tools (Visual Page Organizer, Merge PDF, Split PDF, Rotate PDF, Images to PDF, Watermark PDF, Add Page Numbers, and Strip Metadata) execute locally inside your web browser. Your PDF files and images are never uploaded to or stored on VeloPDF servers.</p>
+        <p>VeloPDF's client-side tools (Visual Page Organizer, Merge PDF, Split PDF, Images to PDF, Watermark PDF, Add Page Numbers, and Strip Metadata) execute locally inside your web browser. Your PDF files and images are never uploaded to or stored on VeloPDF servers.</p>
 
-        <h4>2. Server-Assisted Conversions (Compress PDF & PDF to Word)</h4>
-        <p>When you use Compress PDF or PDF to Word, your file is transmitted securely to our conversion engine solely to perform the requested transformation. Files are stored in an isolated temporary folder and automatically deleted immediately upon completion of your download.</p>
+        <h4>2. Server-Assisted Conversions (Word to PDF, PDF to Word & Compress PDF)</h4>
+        <p>When you use Word to PDF, PDF to Word, or Compress PDF, your file is transmitted securely to our conversion engine solely to perform the requested transformation. Files are stored in an isolated temporary folder and automatically deleted immediately upon completion of your download.</p>
 
         <h4>3. Optional Account & Authentication Data</h4>
         <p>Using VeloPDF tools does not require an account. If you voluntarily create an account, we store your email address, display name, and encrypted authentication credentials via Supabase Auth solely to manage your sign-in session. We never sell or rent user email addresses to third parties.</p>

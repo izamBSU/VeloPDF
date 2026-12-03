@@ -1,4 +1,4 @@
-const API_URL = "http://127.0.0.1:8000";
+const API_URL = "https://velopdf.onrender.com";
 
 const SUPABASE_URL = "https://jyakdjamularhobfepmi.supabase.co";
 const SUPABASE_KEY = "sb_publishable_2iF2r-A8k1rPwuKPY-VXFA_83KqWc-R";
@@ -35,7 +35,12 @@ const acceptMap = {
   organize: ['application/pdf'],
   merge: ['application/pdf'],
   split: ['application/pdf'],
-  rotate: ['application/pdf'],
+  word2pdf: [
+    'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+    'application/msword',
+    '.doc',
+    '.docx'
+  ],
   compress: ['application/pdf'],
   pdf2word: ['application/pdf'],
   img2pdf: ['image/jpeg', 'image/png'],
@@ -80,6 +85,23 @@ const TOOL_SEO_DATA = {
       { q: 'Does merging reduce PDF text or image quality?', a: 'No. VeloPDF copies original vector pages untouched without re-compressing them.' }
     ]
   },
+  word2pdf: {
+    slug: 'word-to-pdf',
+    title: 'Word to PDF',
+    metaTitle: 'Word to PDF Converter Free — Convert DOC & DOCX to PDF | VeloPDF',
+    metaDesc: 'Convert Microsoft Word (.doc and .docx) resumes, reports, and contracts into high-quality PDF files free online with zero watermarks.',
+    heroHeadline: 'Convert Word to <span class="gradient-text">Crisp PDF.</span>',
+    heroSub: 'Turn Microsoft Word (.doc & .docx) documents into print-ready, universal PDFs while preserving fonts, tables, and margins.',
+    steps: [
+      'Select or drop your Microsoft Word (.doc or .docx) file into the workspace above.',
+      'Click Process File to convert your document with our layout-preserving engine.',
+      'Download your finished PDF ready for emailing, printing, or portal uploads.'
+    ],
+    faqs: [
+      { q: 'Which Word file formats are supported?', a: 'VeloPDF supports both modern .docx files and legacy .doc Word documents.' },
+      { q: 'Are my Word documents deleted after conversion?', a: 'Yes. Files are processed in an isolated temporary directory and wiped immediately after your PDF download is served.' }
+    ]
+  },
   split: {
     slug: 'split-pdf',
     title: 'Split PDF',
@@ -95,23 +117,6 @@ const TOOL_SEO_DATA = {
     faqs: [
       { q: 'Will my original PDF be altered?', a: 'Never. VeloPDF creates a brand-new PDF containing only your chosen page range.' },
       { q: 'Can I extract a single page?', a: 'Yes—simply set both "From page" and "To page" to the same page number.' }
-    ]
-  },
-  rotate: {
-    slug: 'rotate-pdf',
-    title: 'Rotate PDF',
-    metaTitle: 'Rotate PDF Pages Online Free — Fix Sideways Scans | VeloPDF',
-    metaDesc: 'Permanently rotate upside-down or sideways PDF pages 90 degrees clockwise in one click. 100% private browser tool.',
-    heroHeadline: 'Rotate PDF Pages <span class="gradient-text">Permanently.</span>',
-    heroSub: 'Fix scanned documents saved sideways or upside down and save the corrected orientation permanently.',
-    steps: [
-      'Drop your sideways or upside-down PDF into the workspace.',
-      'Click Process File to rotate pages 90 degrees clockwise.',
-      'Download your properly oriented PDF immediately.'
-    ],
-    faqs: [
-      { q: 'How do I rotate a PDF 180 degrees?', a: 'Run Rotate PDF once for 90°, or use our Visual Page Organizer to rotate individual pages to any angle.' },
-      { q: 'Does it work on mobile phones?', a: 'Yes, VeloPDF runs smoothly in mobile Safari and Chrome with zero app installation.' }
     ]
   },
   compress: {
@@ -223,11 +228,11 @@ const SLUG_TO_TOOL = Object.fromEntries(
 );
 
 const DEFAULT_META = {
-  title: 'VeloPDF — Ultra-Fast, Privacy-First Free Online PDF Toolkit',
-  desc: 'Organize, merge, split, compress, watermark, and convert PDFs to Word free online. 8 tools run 100% locally in your browser with zero file uploads.',
+  title: 'VeloPDF — Free Online PDF Converter, Merger & Compressor (No Upload Required)',
+  desc: 'Convert Word to PDF, PDF to Word, merge, compress, organize pages, and watermark PDFs 100% free. Zero file uploads on local browser tools.',
   pill: '🛡️ Zero-Upload Local Engine • No Login Required • Free Forever',
   headline: 'Document power at <span class="gradient-text">light speed.</span>',
-  sub: 'Organize, merge, split, compress, watermark, and convert PDFs effortlessly. Built with in-browser processing so sensitive documents stay under your control.'
+  sub: 'Convert Word to PDF, organize, merge, split, compress, and watermark PDFs effortlessly. Built with in-browser processing so sensitive documents stay under your control.'
 };
 
 // ---------- Dark / Light Theme Toggle (Dark Default) ----------
@@ -376,7 +381,6 @@ function openTool(tool, updateHash = true) {
   fileInput.accept = (acceptMap[tool] || []).join(',');
   fileInput.multiple = (tool === 'merge' || tool === 'img2pdf');
 
-  // Update URL & SEO meta tags for dedicated landing experience
   if (updateHash) {
     history.pushState(null, '', `#/${seo.slug}`);
   }
@@ -386,11 +390,10 @@ function openTool(tool, updateHash = true) {
   document.getElementById('heroHeading').innerHTML = seo.heroHeadline;
   document.getElementById('heroSubtext').textContent = seo.heroSub;
 
-  // Focus workspace as dedicated tool landing view
   document.getElementById('toolGrid').classList.add('hidden');
   document.getElementById('homeFilterControls').classList.add('hidden');
 
-  const isServer = tool === 'compress' || tool === 'pdf2word';
+  const isServer = tool === 'compress' || tool === 'pdf2word' || tool === 'word2pdf';
   document.getElementById('toolModeBadge').textContent = isServer
     ? '⚡ Pro Server Engine • Auto-Purged'
     : '🔒 Local Browser Sandbox • Zero Upload';
@@ -476,16 +479,22 @@ fileInput.addEventListener('change', e => {
   })
 );
 
+function isFileAllowed(file, allowed) {
+  if (allowed.includes(file.type)) return true;
+  const lower = file.name.toLowerCase();
+  return allowed.some(rule => rule.startsWith('.') && lower.endsWith(rule));
+}
+
 async function addFiles(newFiles) {
   const allowed = acceptMap[currentTool] || [];
-  const singleFileTools = ['organize', 'split', 'rotate', 'compress', 'pdf2word', 'watermark', 'pagenumbers', 'metadata'];
+  const singleFileTools = ['organize', 'split', 'word2pdf', 'compress', 'pdf2word', 'watermark', 'pagenumbers', 'metadata'];
 
   if (singleFileTools.includes(currentTool)) {
     files = [];
   }
 
   [...newFiles].forEach(f => {
-    if (allowed.includes(f.type)) {
+    if (isFileAllowed(f, allowed)) {
       if (singleFileTools.includes(currentTool) && files.length >= 1) return;
       files.push(f);
     } else {
@@ -668,13 +677,13 @@ runBtn.addEventListener('click', async () => {
     if (currentTool === 'organize') await doOrganize();
     else if (currentTool === 'merge') await doMerge();
     else if (currentTool === 'split') await doSplit();
-    else if (currentTool === 'rotate') await doRotate();
     else if (currentTool === 'img2pdf') await doImg2Pdf();
     else if (currentTool === 'watermark') await doWatermark();
     else if (currentTool === 'pagenumbers') await doPageNumbers();
     else if (currentTool === 'metadata') await doMetadata();
     else if (currentTool === 'compress') await doServerTool('compress');
     else if (currentTool === 'pdf2word') await doServerTool('pdf2word');
+    else if (currentTool === 'word2pdf') await doServerTool('word2pdf');
   } catch (err) {
     console.error(err);
     statusDiv.textContent = '❌ Error: ' + err.message;
@@ -751,15 +760,6 @@ async function doSplit() {
   pages.forEach(p => out.addPage(p));
   const bytes = await out.save();
   downloadBlob(new Blob([bytes], { type: 'application/pdf' }), 'velopdf-split.pdf');
-}
-
-async function doRotate() {
-  const src = await PDFLib.PDFDocument.load(await files[0].arrayBuffer());
-  src.getPages().forEach(p => {
-    p.setRotation(PDFLib.degrees((p.getRotation().angle + 90) % 360));
-  });
-  const bytes = await src.save();
-  downloadBlob(new Blob([bytes], { type: 'application/pdf' }), 'velopdf-rotated.pdf');
 }
 
 async function doImg2Pdf() {
@@ -877,7 +877,11 @@ async function doServerTool(endpoint) {
     throw new Error(`Server error (${res.status}): ${errText}`);
   }
   const blob = await res.blob();
-  const filename = currentTool === 'compress' ? 'velopdf-compressed.pdf' : 'velopdf-converted.docx';
+
+  let filename = 'velopdf-output.pdf';
+  if (currentTool === 'compress') filename = 'velopdf-compressed.pdf';
+  else if (currentTool === 'pdf2word') filename = 'velopdf-converted.docx';
+  else if (currentTool === 'word2pdf') filename = 'velopdf-converted.pdf';
 
   let meterHtml = '';
   if (currentTool === 'compress') {

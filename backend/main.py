@@ -5,6 +5,7 @@ import uuid
 from fastapi import FastAPI, Form, HTTPException, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse
+from pdf2docx import Converter
 from starlette.background import BackgroundTask
 
 app = FastAPI()
@@ -83,7 +84,6 @@ async def compress(files: list[UploadFile], level: str = Form("ebook")):
         background=BackgroundTask(BackgroundCleanup([in_path, out_path])),
     )
 
-from pdf2docx import Converter
 
 @app.post("/pdf2word")
 async def pdf2word(files: list[UploadFile]):
@@ -113,5 +113,61 @@ async def pdf2word(files: list[UploadFile]):
     return FileResponse(
         out_path,
         filename="velopdf-converted.docx",
+        background=BackgroundTask(BackgroundCleanup([job])),
+    )
+
+
+@app.post("/word2pdf")
+async def word2pdf(files: list[UploadFile]):
+    if not files:
+        raise HTTPException(status_code=400, detail="No file uploaded")
+
+    soffice_cmd = shutil.which("soffice") or shutil.which("libreoffice")
+    if not soffice_cmd:
+        raise HTTPException(status_code=500, detail="LibreOffice is not installed or not on PATH")
+
+    orig_name = files[0].filename or "document.docx"
+    ext = os.path.splitext(orig_name)[1].lower()
+    if ext not in {".doc", ".docx"}:
+        raise HTTPException(status_code=400, detail="Only .doc and .docx files are supported")
+
+    job = os.path.join(TMP, str(uuid.uuid4()))
+    os.makedirs(job, exist_ok=True)
+    in_path = os.path.join(job, f"input{ext}")
+    out_path = os.path.join(job, "input.pdf")
+
+    with open(in_path, "wb") as f:
+        f.write(await files[0].read())
+
+    try:
+        result = subprocess.run(
+            [
+                soffice_cmd,
+                "--headless",
+                "--nologo",
+                "--nofirststartwizard",
+                f"-env:UserInstallation=file://{job}/lo_profile",
+                "--convert-to",
+                "pdf",
+                "--outdir",
+                job,
+                in_path,
+            ],
+            capture_output=True,
+            text=True,
+            timeout=120,
+        )
+    except Exception as e:
+        BackgroundCleanup([job])()
+        raise HTTPException(status_code=500, detail=f"Word to PDF conversion error: {e}")
+
+    if result.returncode != 0 or not os.path.exists(out_path) or os.path.getsize(out_path) == 0:
+        err_msg = (result.stderr or result.stdout or "Unknown LibreOffice error").strip()
+        BackgroundCleanup([job])()
+        raise HTTPException(status_code=500, detail=f"LibreOffice error: {err_msg}")
+
+    return FileResponse(
+        out_path,
+        filename="velopdf-converted.pdf",
         background=BackgroundTask(BackgroundCleanup([job])),
     )
