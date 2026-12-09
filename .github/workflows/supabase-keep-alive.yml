@@ -1,0 +1,17 @@
+name: Supabase Keep-Alive
+
+on:
+  schedule:
+    # Runs every Monday and Thursday at 08:00 UTC (12:00 PM Dubai time)
+    - cron: '0 8 * * 1,4'
+  workflow_dispatch: # Allows manual testing anytime
+
+jobs:
+  ping-supabase:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Query keep_alive table
+        run: |
+          curl --fail -sS "https://jyakdjamularhobfepmi.supabase.co/rest/v1/keep_alive?select=id&limit=1" \
+            -H "apikey: sb_publishable_2iF2r-A8k1rPwuKPY-VXFA_83KqWc-R" \
+            -H "Authorization: Bearer sb_publishable_2iF2r-A8k1rPwuKPY-VXFA_83KqWc-R"
